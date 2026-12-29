@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARCHITECT · Meridian Bay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 42 38" aria-hidden="true"><path fill="#79ebd1" d="M1 36 17 2h10l15 34h-9L22 11l-5 11h7l4 8H13l-3 6Z"/></svg>
+ <b>ARCHITECT</b><span>Meridian Bay</span>
+ <nav><button id="restart">Reset</button><button id="edit">Design city</button><button id="csv">Export CSV</button><button id="rules">Model</button></nav>
+</header>
+<main>
+ <section class="view">
+  <canvas id="harbor" aria-label="Three-dimensional city. Drag to rotate and scroll to zoom."></canvas>
+  <div class="over">
+   <div class="switch"><button data-side="0">My city</button><button data-side="1">AI city</button></div>
+   <div class="switch"><button data-view="city">City</button><button data-view="canal">Canal</button><button data-view="power">Power</button><button data-view="rider">Rider</button></div>
+  </div>
+  <div id="legend"></div>
+  <div id="live"><span>At work <b id="arrived"></b></span><span>Waiting <b id="waiting"></b></span></div>
+ </section>
+ <aside>
+  <div class="search">
+   <div class="row"><small>City planner</small><b id="round"></b></div>
+   <div class="row actions"><button id="step">Step</button><button id="train">Optimize to 30</button></div>
+   <input type="range" min="0" max="1" value="0" id="gen" aria-label="Plan history">
+   <div class="row"><span>Plan score</span><strong id="score"></strong></div>
+   <div class="row"><span>Wide roads</span><b id="roads"></b></div>
+   <div class="row"><span>Tram line</span><b id="tram"></b></div>
+  </div>
+  <div class="scenario">
+   <small>Bridge closure</small>
+   <div class="row"><button data-close="-1">None</button><button data-close="1">North</button><button data-close="3">Center</button><button data-close="5">South</button></div>
+   <label class="row">AI tram override<select id="line"><option value="-1">As planned</option><option value="1">North</option><option value="3">Center</option><option value="5">South</option></select></label>
+  </div>
+  <div class="rider">
+   <div class="row"><small>Commuter</small><label># <input type="number" id="person" min="1" max="1200" value="289"></label><button id="longest">Slowest</button></div>
+   <div class="row"><span id="mode"></span><b id="trip"></b></div>
+   <div class="row"><span id="start"></span><span id="leave"></span></div>
+   <button id="detail">Trace journey</button>
+  </div>
+ </aside>
+ <section class="time">
+  <div class="row">
+   <div class="switch"><button id="play">Run</button><button id="rewind" aria-label="Return to eight">↺</button><button id="speed">1×</button><button id="end">Finish</button></div>
+   <b id="clock"></b>
+   <input type="range" id="time" min="0" max="300" step="1" value="0" aria-label="Time of day">
+  </div>
+ </section>
+ <section class="results">
+  <div class="headings"><small>Rush hour</small><small>Mean</small><small>90th pct</small><small>Late</small><small>Tram</small><small>Cable</small><small>Long</small><small>Last in</small></div>
+  <div id="player"></div><div id="machine"></div>
+ </section>
+</main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button id="close">Close</button></div><div id="body"></div></dialog>
+<template id="about">
+ <p>Each of 12 apartment blocks sends 100 people to 12 offices between 08:00 and 08:14. Both plans have the same workplaces, departures, two wide rows, one wide avenue, three substations and one east–west tram. A trip over 15 minutes is late.</p>
+ <p>Drivers follow the fastest uncongested route. Each direction takes 4 cars a minute on a local street or 10 on a wide road. Travel takes 2 or 1 minutes per block, plus 1 per bridge and 2 for parking. Tram riders walk 3 minutes per block, board in 2 minutes and ride 1 minute per stop. Each track allows 18 riders a minute. A tie favors the tram. Travelers queue in event order.</p>
+ <p>The local optimizer tries 16 changes per round. It minimizes mean minutes + 0.3 × the 90th percentile + late count / 120 + 0.04 × cable blocks + 0.5 × long connections. It always plans with bridges open. An override only changes the AI tram for testing. The table shows both completed runs. The map shows the selected minute.</p>
+ <p>Power follows the shortest grid distance to a substation. A cable longer than two blocks counts as long. Coordinates start in the northwest. Streets, power and parking are simplified. Shared routes can overlap on the map. This fictional city runs offline.</p>
+</template>
+<script src="assets/three.min.js"></script>
+<script src="city.js"></script>
+<script src="harbor.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
